@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Multichannel Document Intelligence Platform",
-  description: "Async document AI ingestion and normalization platform."
+  description: "Text extraction pipeline demo: queue, five claim fields, PostgreSQL. No AI, no OCR."
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

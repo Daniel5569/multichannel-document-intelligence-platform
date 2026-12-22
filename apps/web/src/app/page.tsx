@@ -58,7 +58,7 @@ export default function Home() {
     <main className="appShell">
       <section className="topbar" aria-label="Workspace summary">
         <div>
-          <p className="eyebrow">Document AI control plane</p>
+          <p className="eyebrow">Text extraction demo, fixed rules, no AI</p>
           <h1>Multichannel Document Intelligence Platform</h1>
           <p className="subtitle">
             Validate incoming document metadata, enqueue extraction jobs, inspect evidence offsets, and route
