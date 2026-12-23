@@ -89,15 +89,23 @@ describe("POST /api/documents", () => {
     );
 
     expect(response.status).toBe(202);
-    expect(await response.json()).toMatchObject({ documentId: "00000000-0000-4000-8000-000000000001", ingestionRunId: "00000000-0000-4000-8000-000000000003" });
+    expect(await response.json()).toMatchObject({
+      documentId: "00000000-0000-4000-8000-000000000001",
+      ingestionRunId: "00000000-0000-4000-8000-000000000003"
+    });
   });
 
   it("returns 503 when queue admission fails", async () => {
-    vi.mocked(createDocument).mockRejectedValueOnce(new QueueAdmissionError("00000000-0000-4000-8000-000000000003"));
+    vi.mocked(createDocument).mockRejectedValueOnce(
+      new QueueAdmissionError("00000000-0000-4000-8000-000000000003")
+    );
 
     const response = await POST(jsonRequest(body));
 
     expect(response.status).toBe(503);
-    expect(await response.json()).toMatchObject({ error: "queue_admission_failed", ingestionRunId: "00000000-0000-4000-8000-000000000003" });
+    expect(await response.json()).toMatchObject({
+      error: "queue_admission_failed",
+      ingestionRunId: "00000000-0000-4000-8000-000000000003"
+    });
   });
 });
