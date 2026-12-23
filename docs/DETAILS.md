@@ -4,9 +4,9 @@ Full technical text. The short version is in the [README](../README.md).
 
 [![CI](https://github.com/Daniel5569/multichannel-document-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Daniel5569/multichannel-document-intelligence-platform/actions/workflows/ci.yml)
 
-![Screenshot of an earlier version of the web page](screenshot.png)
+![Web page: sample claim, extracted fields and sample review card](screenshot.png)
 
-The screenshot shows an earlier version of the page, when its label still said "Document AI". There is no AI in this project.
+The page is a static walkthrough: its buttons do not call the API. The review card and its confidence of 0.74 are sample content: there is no review API, and the engine gives every field it finds a fixed confidence of 0.94.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-blue.svg)

@@ -2,6 +2,10 @@
 
 Send the text of an insurance claim and get back its key facts, such as claim number, date and amount, saved in order in a database.
 
+![Web page with a sample claim, the fields read from it and a sample review card](docs/screenshot.png)
+
+*The web page is a preview with fixed sample values. The review card shows a planned step: it is not built yet.*
+
 This is a portfolio demonstration with invented data. There is no online demo.
 
 ## How it works
