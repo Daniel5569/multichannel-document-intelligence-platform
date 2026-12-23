@@ -4,12 +4,13 @@ describe("config production safety", () => {
   const originalEnv = { ...process.env };
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.resetModules();
     process.env = { ...originalEnv };
   });
 
   it("keeps development defaults available for local demos", async () => {
-    process.env.NODE_ENV = "development";
+    vi.stubEnv("NODE_ENV", "development");
     delete process.env.DATABASE_URL;
     delete process.env.POSTGRES_PASSWORD;
     delete process.env.REDIS_URL;
@@ -21,7 +22,7 @@ describe("config production safety", () => {
   });
 
   it("rejects default database credentials in production", async () => {
-    process.env.NODE_ENV = "production";
+    vi.stubEnv("NODE_ENV", "production");
     delete process.env.APP_ENV;
     process.env.POSTGRES_PASSWORD = "change-me-in-production";
     process.env.REDIS_URL = "redis://redis:6379";
@@ -30,7 +31,7 @@ describe("config production safety", () => {
   });
 
   it("does not require runtime secrets during Next production build", async () => {
-    process.env.NODE_ENV = "production";
+    vi.stubEnv("NODE_ENV", "production");
     process.env.NEXT_PHASE = "phase-production-build";
     delete process.env.APP_ENV;
     delete process.env.POSTGRES_PASSWORD;
@@ -42,7 +43,7 @@ describe("config production safety", () => {
   });
 
   it("requires redis configuration in production", async () => {
-    process.env.NODE_ENV = "production";
+    vi.stubEnv("NODE_ENV", "production");
     delete process.env.APP_ENV;
     process.env.POSTGRES_PASSWORD = "prod-secret";
     delete process.env.REDIS_URL;

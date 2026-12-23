@@ -74,9 +74,9 @@ describe("POST /api/documents", () => {
 
   it("returns 202 when document admission is accepted", async () => {
     vi.mocked(createDocument).mockResolvedValueOnce({
-      documentId: "doc-1",
-      versionId: "version-1",
-      ingestionRunId: "run-1",
+      documentId: "00000000-0000-4000-8000-000000000001",
+      versionId: "00000000-0000-4000-8000-000000000002",
+      ingestionRunId: "00000000-0000-4000-8000-000000000003",
       status: "queued",
       contentHash: "hash"
     });
@@ -89,15 +89,23 @@ describe("POST /api/documents", () => {
     );
 
     expect(response.status).toBe(202);
-    expect(await response.json()).toMatchObject({ documentId: "doc-1", ingestionRunId: "run-1" });
+    expect(await response.json()).toMatchObject({
+      documentId: "00000000-0000-4000-8000-000000000001",
+      ingestionRunId: "00000000-0000-4000-8000-000000000003"
+    });
   });
 
   it("returns 503 when queue admission fails", async () => {
-    vi.mocked(createDocument).mockRejectedValueOnce(new QueueAdmissionError("run-1"));
+    vi.mocked(createDocument).mockRejectedValueOnce(
+      new QueueAdmissionError("00000000-0000-4000-8000-000000000003")
+    );
 
     const response = await POST(jsonRequest(body));
 
     expect(response.status).toBe(503);
-    expect(await response.json()).toMatchObject({ error: "queue_admission_failed", ingestionRunId: "run-1" });
+    expect(await response.json()).toMatchObject({
+      error: "queue_admission_failed",
+      ingestionRunId: "00000000-0000-4000-8000-000000000003"
+    });
   });
 });
