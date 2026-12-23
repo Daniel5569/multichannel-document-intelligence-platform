@@ -2,9 +2,9 @@
 
 Send the text of an insurance claim and get back its key facts, such as claim number, date and amount, saved in order in a database.
 
-![Web page with a sample claim, the fields read from it and a sample review card](docs/screenshot.png)
+![Web page with a sample claim, the five fields found in it and the processing steps](docs/screenshot.png)
 
-*The web page is a preview with fixed sample values. The review card shows a planned step: it is not built yet.*
+*The web page is a static preview with a sample claim. Human review is marked as planned: it is not built yet.*
 
 This is a portfolio demonstration with invented data. There is no online demo.
 
@@ -52,6 +52,6 @@ Next.js, TypeScript, Python, FastAPI, Redis Streams, PostgreSQL and Docker Compo
 - Only insurance claims. Contracts and invoices are not supported.
 - No connection to email or portals. "Multichannel" is only a label on each request.
 - No screen or API for a person to correct the results yet.
-- The web page is a static walkthrough: its buttons do not call the API.
+- The web page is a static walkthrough: its button does not call the API.
 
 More: [technical details](docs/DETAILS.md).

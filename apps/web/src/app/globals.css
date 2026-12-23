@@ -94,8 +94,7 @@ h2 {
   max-width: 770px;
 }
 
-.primaryButton,
-.secondaryButton {
+.primaryButton {
   align-items: center;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -113,12 +112,6 @@ h2 {
   background: var(--accent);
   box-shadow: 0 12px 28px rgba(23, 107, 91, 0.2);
   color: #fff;
-}
-
-.secondaryButton {
-  background: #eef2ef;
-  border-color: var(--line);
-  color: var(--ink);
 }
 
 .metricsGrid {
@@ -157,8 +150,7 @@ h2 {
 }
 
 .metricCard small,
-.timelineItem small,
-.reviewCard small {
+.timelineItem small {
   color: var(--muted);
 }
 
@@ -181,7 +173,6 @@ h2 {
 }
 
 .formGrid,
-.reviewList,
 .timeline {
   display: grid;
   gap: 10px;
@@ -218,7 +209,7 @@ h2 {
 }
 
 .queued,
-.needsReview {
+.needs_review {
   background: #fff2db;
   color: var(--warning);
 }
@@ -235,14 +226,12 @@ h2 {
   color: var(--danger);
 }
 
-.timelineItem,
-.reviewCard {
+.timelineItem {
   border-left: 3px solid #a9d6c7;
   padding-left: 12px;
 }
 
-.timelineItem strong,
-.reviewCard strong {
+.timelineItem strong {
   display: block;
   margin: 2px 0 4px;
 }

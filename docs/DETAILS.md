@@ -4,9 +4,9 @@ Full technical text. The short version is in the [README](../README.md).
 
 [![CI](https://github.com/Daniel5569/multichannel-document-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Daniel5569/multichannel-document-intelligence-platform/actions/workflows/ci.yml)
 
-![Web page: sample claim, extracted fields and sample review card](screenshot.png)
+![Web page: sample claim, the five fields found and the processing steps](screenshot.png)
 
-The page is a static walkthrough: its buttons do not call the API. The review card and its confidence of 0.74 are sample content: there is no review API, and the engine gives every field it finds a fixed confidence of 0.94.
+The page is a static walkthrough: its button does not call the API. It looks for the five fields in the browser with the same patterns as the engine. Human review is marked as planned: there is no review screen or API. The engine gives every field it finds a fixed confidence of 0.94.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-blue.svg)
@@ -51,7 +51,7 @@ This case study shows one part of the answer: ingestion, extraction, and normali
 
 ## Demo
 
-The web page is a static walkthrough: its buttons change what is on screen and do not call the API. The real flow runs through `POST /api/documents` (see Quick Start): submit the text of a claim, receive `202 Accepted`, and the worker stores the normalized claim and its evidence.
+The web page is a static walkthrough: its button changes what is on screen and does not call the API. The real flow runs through `POST /api/documents` (see Quick Start): submit the text of a claim, receive `202 Accepted`, and the worker stores the normalized claim and its evidence.
 
 ## Architecture
 
